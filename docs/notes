@@ -1,0 +1,61 @@
+1) std::lock_guard<std::mutex> lock(m_) ->  auto _ = std::lock_guard(m_);
+CTAD -> the copmiler can deduce the type of m_ (because in the class i have defined m_ to be of type std::mutex)
+
+2) auto x = std::lock_guard(m_);
+guaranteed copy elision (c++17)
+the std lock guard has copy and move ctor deleted so pre c++17,this would error
+but now compiler is smart and dont try to copy it and create and construct in x. no copy
+
+struct NoCopy {
+    NoCopy(int) {}
+    NoCopy(const NoCopy&) = delete;
+    NoCopy(NoCopy&&) = delete;
+};
+
+auto a = NoCopy(5);   //  C++17: built directly in a
+                      //  C++14: error, copy/move ctor deleted
+
+same apply to return from functions:
+NoCopy make() { return NoCopy(5); }   //  C++17
+auto b = make();                      //  built directly in b
+
+3) auto _
+placeholder with no name
+
+4) my quesiton was wont this throw bad allooc thereby this runction throw bad alloc and should i call this fucntion always using try catch
+his answer: in try catch what are you gong to do aobut it?
+bad alloc means no memory. so try catch cant do anything right??
+the bad alloc can comes from 2 places here. from the ctor of the item and reallocation happening in vector and no memory available
+
+what we can is to check if enough memory is avaialble and return an error code.
+
+5) const on parameters passed by value:
+// header (interface)
+void put(int item);
+
+// .cpp (implementation)
+void put(const int item) {   //same function, legal
+    // item = 5;  error: protects the local copy
+}
+Why it doesn't matter for the caller: the caller's value is copied into item. Whatever put does to its copy, the caller's variable is never affected. So const there tells the caller nothing, and in the interface it's just noise.
+
+Why it can matter inside the function: it stops you from accidentally changing the parameter in a long function body. It's a self-discipline tool.
+
+So the common rule is:
+
+Interface/header: no const on by-value params
+Implementation: add const if you want that protection
+
+6) implcit conversion. ctor of opitonal is not explicit
+7) implicity this class is not copyable because of mutex mutex isnt copyable. so explicit to mark the intent
+
+8) ctor is default only if you havent defined any ctor at all. a deleted ctor still count as "declaring a ctor"
+
+
+9) if(otpinal valu not empty)
+    {
+      return *item ;
+    }
+    why *item not item.vvalue(), because value() impl aloreaed has this check and if not present it will throw
+    so if i use item.value(), i have to wrap it in try catch. but hey this on the top is easier
+
