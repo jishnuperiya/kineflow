@@ -3,8 +3,6 @@
 #include <memory>
 #include <nlohmann/json.hpp>
 #include <functional>
-#include <unordered_map>
-#include <string_view>
 
 namespace kineflow::pipeline
 {
@@ -37,7 +35,6 @@ namespace kineflow::pipeline
     protected:
       pin_vec m_pins;    //todo:new
   };
-
 
   using filter_factory_function = std::function<std::unique_ptr<filter>(const nlohmann::json&)>;
   using filter_ptr = std::unique_ptr<filter>;

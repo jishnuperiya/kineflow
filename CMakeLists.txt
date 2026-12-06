@@ -41,12 +41,14 @@ add_library(kineflow-core STATIC
             src/pipeline/pipeline_parser.cpp
             src/pipeline/filter.cpp
             src/pipeline/number_source_filter.cpp
-            src/pipeline/multiply_filter.cpp 
+            src/pipeline/multiply_filter.cpp
 )
 target_include_directories(kineflow-core PUBLIC src)
 target_link_libraries(kineflow-core PUBLIC nlohmann_json::nlohmann_json)
 #******************************************************************************
 # Main Executable
 #******************************************************************************
-add_executable(kineflow src/pipeline/main.cpp)
+add_executable(kineflow src/pipeline/main.cpp
+        src/pipeline/pipe.h
+)
 target_link_libraries(kineflow PRIVATE kineflow-core)
